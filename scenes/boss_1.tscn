@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://bf17677gcby1o"]
+[gd_scene load_steps=61 format=3 uid="uid://bf17677gcby1o"]
 
 [ext_resource type="Texture2D" uid="uid://xbwatxbvej5u" path="res://assets/enemy/elite_enemy/3/Boss_ship5.png" id="1_gu4qg"]
 [ext_resource type="Script" uid="uid://cmiy0ikmab8q5" path="res://scripts/boss_1.gd" id="1_qrnk6"]
@@ -22,9 +22,12 @@
 [ext_resource type="Texture2D" uid="uid://bb7y1l5xnbsul" path="res://assets/particles/misislemuzzle/0008.png" id="13_y6nd6"]
 [ext_resource type="Texture2D" uid="uid://bvn6x1pf0j0wk" path="res://assets/particles/misislemuzzle/0009.png" id="14_wvu6w"]
 [ext_resource type="PackedScene" uid="uid://c4towvhtwxa65" path="res://scenes/bossminion.tscn" id="14_yhmoa"]
+[ext_resource type="Script" uid="uid://ddnnv6b6quk7l" path="res://scripts/boss_health.gd" id="15_113pl"]
 [ext_resource type="Texture2D" uid="uid://b7vcudjmuwhmf" path="res://assets/particles/misislemuzzle/0010.png" id="15_jgv65"]
+[ext_resource type="PackedScene" uid="uid://divjny82w8yty" path="res://scenes/death_explosion.tscn" id="16_kamro"]
 [ext_resource type="Texture2D" uid="uid://bw40g3kci4pnh" path="res://assets/particles/misislemuzzle/0011.png" id="16_vuvo7"]
 [ext_resource type="Texture2D" uid="uid://sp50glei47lg" path="res://assets/particles/misislemuzzle/0012.png" id="17_jmxpo"]
+[ext_resource type="PackedScene" uid="uid://8dtskpld5hta" path="res://scenes/boss_energy_shield.tscn" id="17_o7t1u"]
 [ext_resource type="Texture2D" uid="uid://3uhdmmgeak" path="res://assets/particles/misislemuzzle/0013.png" id="18_xxict"]
 [ext_resource type="Texture2D" uid="uid://cjdxxiqkcl6n5" path="res://assets/particles/misislemuzzle/0014.png" id="19_yhmoa"]
 [ext_resource type="Texture2D" uid="uid://dky5wyljrd6og" path="res://assets/particles/misislemuzzle/0015.png" id="20_113pl"]
@@ -240,8 +243,11 @@ script = ExtResource("13_xxict")
 mine_scene = ExtResource("14_yhmoa")
 mine_spawns = [NodePath("../../mines/minespawn1"), NodePath("../../mines/minespawn2"), NodePath("../../mines/minespawn3")]
 
+[node name="BossHealth" type="Node2D" parent="Scripts"]
+script = ExtResource("15_113pl")
+death_animation_scene = ExtResource("16_kamro")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["enemy"]]
-visible = false
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_gu4qg")
 
@@ -326,3 +332,6 @@ position = Vector2(-22.5, -13.5)
 
 [node name="PatternCMissileSpawn2" type="Node2D" parent="PatternCMissile"]
 position = Vector2(7, -13.5)
+
+[node name="BossEnergyShield" parent="." instance=ExtResource("17_o7t1u")]
+position = Vector2(-96.5, -6)

@@ -19,6 +19,9 @@ extends CharacterBody2D
 
 @onready var exhaust: AnimatedSprite2D = $exhaust
 
+# Boss health node
+@onready var health_node = $Scripts/BossHealth
+
 # ====================
 # INTERNAL
 # ====================
@@ -36,11 +39,9 @@ func _ready() -> void:
 		exhaust.visible = true
 		exhaust.play("default")
 
-	# Background systems start automatically on _ready(),
-	# but we sanity-check they exist so future phase logic is easy.
+	# Start background systems
 	if coneshot_node:
 		coneshot_node.set_process(true)
-
 	if mine_dropper:
 		mine_dropper.set_process(true)
 
@@ -48,6 +49,7 @@ func _ready() -> void:
 # PROCESS
 # ====================
 func _process(delta: float) -> void:
+	# Skip if currently attacking
 	if attacking:
 		return
 
@@ -57,6 +59,10 @@ func _process(delta: float) -> void:
 		if player:
 			start_attack(player)
 		fire_timer = fire_rate
+
+	# Check for boss death (in case health reached 0 outside pattern)
+	if health_node and health_node.current_health <= 0:
+		queue_free() # already handled inside BossHealth die()
 
 # ====================
 # PLAYER HELPER
@@ -74,6 +80,13 @@ func start_attack(target: Node2D) -> void:
 
 	attacking = true
 
+	# Check for sniper condition
+	if health_node and health_node.sniper_enabled:
+		# You can call a sniper pattern or method here
+		# e.g., pattern_c_node.start_sniper(target)
+		pass
+
+	# Run normal pattern
 	var pattern_to_run = force_pattern if force_pattern >= 0 else pattern_index
 	match pattern_to_run:
 		0:
@@ -86,7 +99,15 @@ func start_attack(target: Node2D) -> void:
 			if pattern_c_node:
 				await pattern_c_node.start_pattern(target)
 
+	# Cycle pattern index if not forced
 	if force_pattern < 0:
 		pattern_index = (pattern_index + 1) % 3
 
 	attacking = false
+
+# ====================
+# DAMAGE API
+# ====================
+func take_damage(amount: int) -> void:
+	if health_node:
+		health_node.take_damage(amount)

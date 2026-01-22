@@ -21,60 +21,60 @@ var velocity: Vector2 = Vector2.ZERO
 # READY
 # ====================
 func _ready() -> void:
-    randomize()
+	randomize()
 
-    # Rotate bullet to match direction
-    if velocity != Vector2.ZERO:
-        rotation = velocity.angle()
+	# Rotate bullet to match direction
+	if velocity != Vector2.ZERO:
+		rotation = velocity.angle()
 
-    # Sprite setup
-    if sprite:
-        var total_frames := sprite.sprite_frames.get_frame_count(sprite.animation)
-        sprite.frame = randi() % total_frames
-        sprite.play()
-        sprite.modulate = bullet_color
+	# Sprite setup
+	if sprite:
+		var total_frames := sprite.sprite_frames.get_frame_count(sprite.animation)
+		sprite.frame = randi() % total_frames
+		sprite.play()
+		sprite.modulate = bullet_color
 
-    collision_layer = 2
-    collision_mask = 1
+	collision_layer = 2
+	collision_mask = 1
 
-    area_entered.connect(_on_area_entered)
-    body_entered.connect(_on_body_entered)
+	area_entered.connect(_on_area_entered)
+	body_entered.connect(_on_body_entered)
 
 # ====================
 # PHYSICS
 # ====================
 func _physics_process(delta: float) -> void:
-    position += velocity * speed * delta
+	position += velocity * speed * delta
 
-    if velocity != Vector2.ZERO:
-        rotation = velocity.angle()
+	if velocity != Vector2.ZERO:
+		rotation = velocity.angle()
 
 # ====================
 # API
 # ====================
 func set_velocity(dir: Vector2) -> void:
-    velocity = dir.normalized()
+	velocity = dir.normalized()
 
 # ====================
 # COLLISION
 # ====================
 func _on_area_entered(area: Area2D) -> void:
-    _handle_hit(area)
+	_handle_hit(area)
 
 func _on_body_entered(body: Node) -> void:
-    _handle_hit(body)
+	_handle_hit(body)
 
 func _handle_hit(target: Node) -> void:
-    var player := target
-    while player and not player.has_method("take_damage"):
-        player = player.get_parent()
+	var player := target
+	while player and not player.has_method("take_damage"):
+		player = player.get_parent()
 
-    if not player:
-        return
+	if not player:
+		return
 
-    if player.shield > 0:
-        player.apply_shield_damage(damage_to_shield, global_position)
-    else:
-        player.take_damage(damage_to_health)
+	if player.shield > 0:
+		player.apply_shield_damage(damage_to_shield, global_position)
+	else:
+		player.take_damage(damage_to_health)
 
-    queue_free()
+	queue_free()

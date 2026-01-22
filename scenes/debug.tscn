@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://dw2p8f653avv2"]
+[gd_scene load_steps=28 format=3 uid="uid://dw2p8f653avv2"]
 
 [ext_resource type="Texture2D" uid="uid://nrn1osh04ht5" path="res://assets/background/forest 1920x1080/forest_sky.png" id="1_kayp2"]
 [ext_resource type="Script" uid="uid://bg6ib4nrexb48" path="res://scripts/debugcanvas.gd" id="1_svo7y"]
@@ -34,6 +34,22 @@ region = Rect2(294.90894, 102.021255, 34.21057, 5.05925)
 [sub_resource type="AtlasTexture" id="AtlasTexture_vf3rk"]
 atlas = ExtResource("9_5ph7u")
 region = Rect2(55.011295, 101.925545, 34.13052, 5.0505447)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i54yb"]
+atlas = ExtResource("9_5ph7u")
+region = Rect2(296.9517, 132.90022, 32.26129, 5.209854)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awk2q"]
+atlas = ExtResource("9_5ph7u")
+region = Rect2(56.96598, 132.98808, 32.09295, 5.115158)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmyeq"]
+atlas = ExtResource("9_5ph7u")
+region = Rect2(296.96832, 148.93517, 32.064423, 5.2572327)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oo8n3"]
+atlas = ExtResource("9_5ph7u")
+region = Rect2(57.02395, 148.98134, 32.08715, 7.577011)
 
 [sub_resource type="Environment" id="Environment_5ph7u"]
 background_mode = 3
@@ -139,6 +155,26 @@ value = 100.0
 nine_patch_stretch = true
 texture_under = SubResource("AtlasTexture_05sef")
 texture_progress = SubResource("AtlasTexture_vf3rk")
+
+[node name="BossHealthBar" type="TextureProgressBar" parent="UI"]
+offset_left = 1648.0
+offset_top = 10.0
+offset_right = 1917.0
+offset_bottom = 37.0
+value = 100.0
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_i54yb")
+texture_progress = SubResource("AtlasTexture_awk2q")
+
+[node name="BossShieldBar" type="TextureProgressBar" parent="UI"]
+offset_left = 1648.0
+offset_top = 35.0
+offset_right = 1916.0
+offset_bottom = 43.0
+value = 100.0
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_fmyeq")
+texture_progress = SubResource("AtlasTexture_oo8n3")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_5ph7u")
