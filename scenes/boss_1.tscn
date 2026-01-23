@@ -248,6 +248,7 @@ script = ExtResource("15_113pl")
 death_animation_scene = ExtResource("16_kamro")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["enemy"]]
+visible = false
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_gu4qg")
 

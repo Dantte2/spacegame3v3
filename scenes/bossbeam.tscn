@@ -47,6 +47,7 @@ animations = [{
 }]
 
 [node name="bossbeam" type="Node2D"]
+scale = Vector2(2, 2)
 script = ExtResource("1_iddp3")
 
 [node name="Line2D" type="Line2D" parent="."]
